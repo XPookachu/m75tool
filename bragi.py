@@ -327,6 +327,6 @@ class Bragi:
 def find_bragi(infos=None):
     infos = infos or enumerate_devices()
     for i in infos:
-        if i.usage_page == 0xFF42:
+        if i.usage_page == 0xFF42 and i.out_len > 1 and i.in_len > 0:
             return i
     return None
